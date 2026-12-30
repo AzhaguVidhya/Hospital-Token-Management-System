@@ -1,4 +1,25 @@
+# Installed packages
 node_modules/
+
+# Secrets and local settings
 .env
+.env.*
+!.env.example
+
+# Files uploaded by users (patient data)
 uploads/
+
+# Temporary backups and zip files
 src-backup/
+*.zip
+
+# Logs
+logs/
+*.log
+npm-debug.log*
+
+# Operating system and editor files
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
