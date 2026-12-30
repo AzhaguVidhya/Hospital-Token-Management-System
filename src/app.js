@@ -31,6 +31,7 @@ app.get('/api/db-test',async(req,res,next)=>{
 
 app.use('/api/auth', require('./modules/auth/auth.routes'));
 app.use('/api/departments', require('./modules/departments/departments.routes'));
+app.use('/api', require('./modules'));
 app.use(notFound);
 app.use(errorHandler);
 module.exports = app;

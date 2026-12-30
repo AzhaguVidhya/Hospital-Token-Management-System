@@ -5,6 +5,7 @@ const AppError = require('../../utils/AppError');
 const { query, withTransaction } = require('../../config/db');
 const { verifyPassword, hashPassword, generateTempPassword, randomToken, sha256 } = require('../../utils/password');
 const { sendTemporaryPassword, sendPasswordReset } = require('../notify/emailService');
+const audit = require('../../utils/audit');
 // A real hash used when the email doesn't exist, so the reply takes the same time
 // either way and nobody can tell which emails have accounts.
 const DUMMY_HASH = bcrypt.hashSync(randomToken(), 12);
@@ -47,7 +48,7 @@ async function getMe(userId) {
 async function registerPatient({ name, email, phone, dob, gender }) {
   const tempPassword = generateTempPassword();
   const passwordHash = await hashPassword(tempPassword);
-  const audit = require('../../utils/audit');
+  
   try {
     await withTransaction(async (client) => {
       const { rows } = await client.query(
